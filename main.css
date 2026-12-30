@@ -2602,3 +2602,14 @@ a {
     grid-template-columns:1fr;
   }
 }
+
+/* Contact only: the lake photo beside the form */
+.page-contact .content-media img.contact-lake {
+  width:100%;
+  height:auto;
+  max-height:560px;
+  object-fit:cover !important;
+  border:4px double rgba(225, 182, 97, 0.736) !important;
+  border-radius:22px;
+  box-shadow:0 12px 28px rgba(0,0,0,.30) !important;
+}
