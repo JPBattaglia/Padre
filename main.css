@@ -2115,3 +2115,490 @@ a {
   opacity:.6;
   cursor:wait;
 }
+
+/* =========================================================
+   His voice, The Man We Knew, His Life and Memories (Dec 30, 2026)
+   ========================================================= */
+.desktop-links {
+  flex-wrap:nowrap;
+  gap:4px;
+}
+
+.desktop-links a {
+  padding:0 13px !important;
+}
+
+.desktop-shell-inner {
+  grid-template-columns:auto 1fr auto;
+}
+
+@media (max-width:1240px) {
+  .desktop-center {
+    display:none;
+  }
+
+  .desktop-shell-inner {
+    grid-template-columns:auto 1fr;
+  }
+}
+
+@media (max-width:980px) and (min-width:768px) {
+  .desktop-shell-inner {
+    grid-template-columns:1fr;
+    justify-items:center;
+    gap:14px;
+  }
+
+  .desktop-brand,
+  .desktop-links {
+    justify-self:center;
+    width:auto;
+  }
+}
+
+.section-head {
+  text-align:center;
+  padding:22px 12px 24px;
+}
+
+.section-head h2 {
+  margin:0;
+  font:700 clamp(34px, 3.6vw, 48px)/1.1 "Philosopher", serif;
+  color:var(--gold-soft);
+  text-shadow:1px 1px 0 #000;
+}
+
+.voice-card .hero-kicker {
+  margin:0 0 14px;
+  font:13px/1.3 "Electrolize", sans-serif;
+  color:var(--blue);
+}
+
+.voice-card audio {
+  display:block;
+  width:min(520px, 100%);
+  margin:0 auto;
+}
+
+.voice-words {
+  margin:20px auto 0;
+  max-width:640px;
+}
+
+.voice-words summary {
+  cursor:pointer;
+  font:17px/1.4 "Federant", serif;
+  color:var(--gold);
+}
+
+.voice-words p {
+  margin:14px 0 0;
+  font-size:21px;
+  line-height:1.6;
+  font-style:italic;
+}
+
+.known-grid,
+.roots-grid {
+  display:grid;
+  grid-template-columns:repeat(3, minmax(0, 1fr));
+  gap:16px;
+}
+
+.known-card {
+  margin:0;
+  padding:12px;
+  border:1px solid rgba(225, 182, 97, 0.736);
+  border-radius:var(--radius-lg);
+  background:linear-gradient(180deg, rgba(4,28,89,.92), rgba(0,8,33,.96));
+}
+
+.known-card img {
+  display:block;
+  width:100%;
+  height:240px;
+  object-fit:cover;
+  object-position:50% 25%;
+  border-radius:16px;
+  border:4px double rgba(225, 182, 97, 0.736);
+}
+
+.known-card figcaption {
+  padding:14px 6px 8px;
+  font:18px/1.5 "Philosopher", serif;
+  color:var(--ivory);
+  text-shadow:1px 1px 0 #000;
+}
+
+.known-card strong {
+  display:block;
+  margin:0 0 4px;
+  font-size:22px;
+  line-height:1.2;
+  color:var(--gold-soft);
+}
+
+.page-index .content-section > .hero-actions {
+  margin:26px 0 14px;
+}
+
+.content-copy .more-link {
+  margin-top:14px;
+  font-size:19px;
+}
+
+.more-link a {
+  color:var(--gold);
+}
+
+.life-line {
+  list-style:none;
+  margin:0;
+  padding:18px 14px;
+}
+
+.life-step {
+  position:relative;
+  display:grid;
+  grid-template-columns:130px minmax(0, 1fr) auto;
+  gap:14px 44px;
+  align-items:center;
+  padding:22px 0;
+}
+
+.life-step::before {
+  content:"";
+  position:absolute;
+  left:151px;
+  top:0;
+  bottom:0;
+  width:1px;
+  background:var(--line-strong);
+}
+
+.life-step:first-child::before {
+  top:50%;
+}
+
+.life-step:last-child::before {
+  bottom:50%;
+}
+
+.life-step::after {
+  content:"";
+  position:absolute;
+  left:145px;
+  top:calc(50% - 6px);
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  background:var(--gold);
+  border:2px solid #041c59;
+  box-sizing:border-box;
+}
+
+.life-when {
+  margin:0;
+  text-align:right;
+  font:20px/1.2 "Federant", serif;
+  color:var(--gold);
+  text-shadow:1px 1px 0 #000;
+}
+
+.life-what h3,
+.rest-copy h3 {
+  margin:0 0 6px;
+  font:700 26px/1.15 "Philosopher", serif;
+  color:var(--gold-soft);
+  text-shadow:1px 1px 0 #000;
+}
+
+.life-what p {
+  margin:0;
+  font:20px/1.55 "Philosopher", serif;
+  color:var(--ivory);
+  text-shadow:1px 1px 0 #000;
+}
+
+.life-step img {
+  width:120px;
+  height:140px;
+  object-fit:cover;
+  object-position:50% 20%;
+  border-radius:16px;
+  border:3px double rgba(225, 182, 97, 0.736);
+}
+
+.life-step img[src*="Iowa"] {
+  height:auto;
+  border:none;
+  border-radius:0;
+}
+
+.medal-list {
+  list-style:none;
+  margin:0;
+  padding:0 14px 18px;
+  display:grid;
+  grid-template-columns:repeat(2, minmax(0, 1fr));
+  gap:24px 32px;
+}
+
+.medal {
+  display:grid;
+  grid-template-columns:110px minmax(0, 1fr);
+  gap:16px;
+  align-items:start;
+}
+
+.ribbon {
+  display:block;
+  width:110px;
+  height:30px;
+  margin-top:3px;
+  box-shadow:0 0 0 1px rgba(243,223,171,.55), 0 5px 12px rgba(0,0,0,.4);
+}
+
+.medal-text {
+  font:18px/1.45 "Philosopher", serif;
+  color:var(--ivory);
+}
+
+.medal-text strong,
+.medal-text em,
+.medal-text span {
+  display:block;
+}
+
+.medal-text strong {
+  font-size:20px;
+  line-height:1.2;
+  color:var(--gold-soft);
+}
+
+.medal-text em {
+  font-style:normal;
+  color:var(--gold);
+}
+
+.rest-grid {
+  display:grid;
+  grid-template-columns:minmax(0, 300px) minmax(0, 1fr);
+  gap:36px;
+  align-items:center;
+  padding:0 20px 24px;
+}
+
+.rest-marker {
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:8px;
+}
+
+.rest-copy p {
+  margin:0 0 12px;
+  font:21px/1.55 "Philosopher", serif;
+  color:var(--ivory);
+}
+
+.rest-copy .hero-actions {
+  justify-content:flex-start;
+  margin-top:20px;
+}
+
+.rest-wide {
+  display:block;
+  width:100%;
+  height:320px;
+  object-fit:cover;
+  border-radius:20px;
+}
+
+.gallery-caption {
+  display:block;
+  padding:12px 6px 4px;
+  text-align:center;
+  font:17px/1.35 "Philosopher", serif;
+  color:var(--gold-soft);
+  text-shadow:1px 1px 0 #000;
+}
+
+.gallery-modal-figure {
+  margin:0;
+  text-align:center;
+}
+
+.page-gallery .gallery-modal-image {
+  margin:0 auto;
+  max-height:calc(100vh - 140px);
+}
+
+.gallery-modal-caption {
+  margin-top:12px;
+  font:20px/1.35 "Philosopher", serif;
+  color:var(--gold-soft);
+  text-shadow:1px 1px 0 #000;
+}
+
+.gallery-modal-step {
+  flex:0 0 48px;
+  width:48px;
+  height:64px;
+  margin:0 12px;
+  border:1px solid rgba(225, 182, 97, 0.736);
+  border-radius:12px;
+  background:linear-gradient(180deg, rgba(12,34,88,.96), rgba(5,16,40,.98));
+  color:var(--gold-soft);
+  font:38px/1 sans-serif;
+  cursor:pointer;
+}
+
+.gallery-modal-step:focus-visible {
+  outline:2px solid var(--gold-soft);
+  outline-offset:3px;
+}
+
+.page-memories .shipmates {
+  margin-top:0;
+}
+
+.page-memories .memory-main {
+  margin-top:-60px;
+}
+
+.memory-wall {
+  display:grid;
+  gap:24px;
+}
+
+.memory-wall:empty {
+  display:none;
+}
+
+.memory-photo {
+  display:block;
+  max-width:100%;
+  max-height:520px;
+  margin:0 auto 24px;
+  border-radius:18px;
+  border:4px double rgba(225, 182, 97, 0.736);
+}
+
+.tribute .memory-text {
+  white-space:pre-line;
+  text-align:left;
+  font-size:20px;
+  line-height:1.65;
+  overflow-wrap:anywhere;
+}
+
+.tribute .memory-name {
+  margin-top:20px;
+  font-size:21px;
+  line-height:1.3;
+  color:var(--gold-soft);
+}
+
+.tribute .memory-relation {
+  font-size:17px;
+  line-height:1.4;
+  color:var(--blue);
+}
+
+.memory-panel {
+  grid-template-columns:minmax(0, 1fr);
+}
+
+.content-copy .memory-note {
+  margin:0 0 18px;
+  font-size:19px;
+  line-height:1.5;
+}
+
+.memories-invite .hero-actions {
+  margin-top:22px;
+}
+
+@media (max-width:767px) {
+  .known-grid,
+  .roots-grid,
+  .medal-list,
+  .rest-grid {
+    grid-template-columns:1fr;
+  }
+
+  .known-card img {
+    height:auto;
+    max-height:460px;
+  }
+
+  .life-step {
+    grid-template-columns:minmax(0, 1fr);
+    gap:10px;
+    padding:20px 0 20px 30px;
+  }
+
+  .life-step::before {
+    left:6px;
+  }
+
+  .life-step:first-child::before {
+    top:30px;
+  }
+
+  .life-step:last-child::before {
+    bottom:auto;
+    height:30px;
+  }
+
+  .life-step::after {
+    left:0;
+    top:25px;
+  }
+
+  .life-when {
+    text-align:left;
+  }
+
+  .rest-grid {
+    justify-items:center;
+    text-align:center;
+  }
+
+  .rest-marker {
+    max-width:280px;
+  }
+
+  .rest-copy .hero-actions {
+    justify-content:center;
+  }
+
+  .rest-wide {
+    height:220px;
+  }
+
+  .gallery-modal-inner {
+    flex-wrap:wrap;
+  }
+
+  .gallery-modal-figure {
+    order:-1;
+    flex:0 0 100%;
+  }
+
+  .page-gallery .gallery-modal-image {
+    max-height:calc(100vh - 220px);
+  }
+
+  .gallery-modal-step {
+    margin:14px 12px 0;
+    height:52px;
+  }
+}
+
+@media (max-width:600px) {
+  #memoryForm .contact-form-row {
+    grid-template-columns:1fr;
+  }
+}
