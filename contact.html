@@ -18,7 +18,7 @@
   <link rel="shortcut icon" type="image/png" href="Icon.png">
   <link href="https://fonts.googleapis.com/css2?family=Electrolize&family=Federant&family=Philosopher:wght@400;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="main.css?v=20261229">
+  <link rel="stylesheet" href="main.css?v=20261229b">
 </head>
 <body>
   <video class="ocean-bg" autoplay muted loop playsinline poster="web/ocean-bg.jpg" aria-hidden="true" tabindex="-1"><source src="web/ocean-bg.mp4" type="video/mp4"></video>
@@ -115,27 +115,31 @@
           <div class="content-panel reverse">
             <div class="content-copy">
               <h2>Write Here</h2>
-              <form class="contact-form" action="https://formspree.io/f/mjkykpny" method="POST" enctype="multipart/form-data">
+              <form class="contact-form" id="contactForm" action="https://menu-made.com/api/memorial/message" method="POST" enctype="multipart/form-data">
                 <div class="contact-form-row">
-                  <input class="contact-field" type="text" name="firstName" placeholder="First name">
-                  <input class="contact-field" type="text" name="lastName" placeholder="Last name">
+                  <input class="contact-field" type="text" name="firstName" aria-label="First name" placeholder="First name">
+                  <input class="contact-field" type="text" name="lastName" aria-label="Last name" placeholder="Last name">
                 </div>
 
                 <div class="contact-form-row">
-                  <input class="contact-field" type="email" name="email" placeholder="Your email">
-                  <input class="contact-field" type="text" name="subject" placeholder="Subject">
+                  <input class="contact-field" type="email" name="email" aria-label="Your email" placeholder="Your email">
+                  <input class="contact-field" type="text" name="subject" aria-label="Subject" placeholder="Subject">
                 </div>
 
-                <textarea class="contact-field contact-message" name="message" placeholder="Write your message here"></textarea>
+                <textarea class="contact-field contact-message" name="message" aria-label="Your message" placeholder="Write your message here"></textarea>
 
                 <div class="contact-upload">
-                  <label class="contact-upload-label" for="attachment">Add Upload</label>
-                  <input class="contact-field contact-file" id="attachment" name="attachment" type="file">
+                  <label class="contact-upload-label" for="attachment">Add photos or documents</label>
+                  <input class="contact-field contact-file" id="attachment" name="files" type="file" multiple accept="image/*,.heic,.heif,.pdf,.doc,.docx,.txt">
+                  <p class="contact-upload-help">Up to 5 photos, PDFs, Word or text files, 14 MB in all.</p>
                 </div>
+
+                <div class="contact-trap" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
 
                 <div class="contact-submit-row">
                   <button class="contact-submit-btn" type="submit">Send Message</button>
                 </div>
+                <p class="contact-status" id="contactStatus" role="status"></p>
               </form>
             </div>
 
@@ -204,6 +208,67 @@
     document.addEventListener('keydown', function(e){
       if (e.key === 'Escape') closeNav();
     });
+  
+    // Sends the message and files without leaving the page. What was typed stays put if sending fails.
+    (function(){
+      const form = document.getElementById('contactForm');
+      const status = document.getElementById('contactStatus');
+      const button = form.querySelector('button[type="submit"]');
+      const LIMIT = 14 * 1024 * 1024;
+
+      function say(text, isError){
+        status.textContent = text;
+        status.classList.toggle('is-error', !!isError);
+      }
+
+      // Large phone photos are made smaller before sending, so several fit in one message.
+      async function shrink(file){
+        if (!/\.(jpe?g|png|webp)$/i.test(file.name) || file.size <= 2.5 * 1024 * 1024) return file;
+        try {
+          const image = await createImageBitmap(file);
+          const scale = Math.min(1, 3000 / Math.max(image.width, image.height));
+          const canvas = document.createElement('canvas');
+          canvas.width = Math.round(image.width * scale);
+          canvas.height = Math.round(image.height * scale);
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+          const blob = await new Promise(function(done){ canvas.toBlob(done, 'image/jpeg', 0.88); });
+          if (blob && blob.size < file.size) return new File([blob], file.name.replace(/\.[^.]+$/, '') + '.jpg', { type:'image/jpeg' });
+        } catch (e) { /* send it as it is */ }
+        return file;
+      }
+
+      form.addEventListener('submit', async function(e){
+        e.preventDefault();
+        const data = new FormData(form);
+        const chosen = Array.from(document.getElementById('attachment').files);
+        if (!String(data.get('message')).trim() && !chosen.length) return say('Please write a message or add a file.', true);
+        if (chosen.length > 5) return say('Please choose up to 5 files at a time.', true);
+        button.disabled = true;
+        say('Sending your message…');
+        try {
+          data.delete('files');
+          let total = 0;
+          for (const file of chosen) {
+            const ready = await shrink(file);
+            total += ready.size;
+            data.append('files', ready);
+          }
+          if (total > LIMIT) return say('Those files are too big together. Please keep them under 14 MB.', true);
+          const response = await fetch(form.action, { method:'POST', body:data });
+          const result = await response.json().catch(function(){ return {}; });
+          if (!response.ok || !result.ok) return say(result.error || "Your message couldn't be sent. Please try again in a few minutes.", true);
+          form.reset();
+          say('Thank you. Your message has been sent to the family.');
+        } catch (err) {
+          say("Your message couldn't be sent. Please check your connection and try again.", true);
+        } finally {
+          button.disabled = false;
+        }
+      });
+    })();
   </script>
 
 </body>

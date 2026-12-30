@@ -2088,3 +2088,30 @@ a {
   box-shadow: none;
   background: transparent;
 }
+
+/* Contact only: upload help, sending status, and the box only robots see */
+.page-contact .contact-upload-help,
+.page-contact .contact-status {
+  margin:8px 0 0;
+  font:16px/1.5 "Philosopher", serif;
+  color:var(--gold-soft);
+}
+
+.page-contact .contact-status {
+  text-align:center;
+  font-size:19px;
+}
+
+.page-contact .contact-status.is-error {
+  color:#ffc9c0;
+}
+
+.page-contact .contact-trap {
+  position:absolute;
+  left:-9999px;
+}
+
+.page-contact .contact-submit-btn:disabled {
+  opacity:.6;
+  cursor:wait;
+}
